@@ -1,6 +1,6 @@
 from groq import Groq
 
-client=Groq(api_key="add your api key")
+client=Groq(api_key="agsk_nNjFvhKnl2XEv46P7YF8WGdyb3FYLDy7HC3i4cRHyv5w5UQQqX5H")
 
 messages=[
     {
@@ -18,11 +18,13 @@ while True:
     
     
     response=client.chat.completions.create(
+    
     model="llama3-8b-8192",
     messages=messages,
-    temperature=1.0,
+    temperature=1.0
+    )
    
-)
+
     ai_reply=response.choices[0].message.content
     messages.append(
         {"role":"user","content":ai_reply}
